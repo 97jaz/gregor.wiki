@@ -1,3 +1,25 @@
+## Design
+
+- A `period` is a struct that maps time fields (e.g., `seconds`, `years`, etc.) to exact integers.
+- A `period` can be converted to a `dict` that represents the same mapping, where the fields are symbols.
+- A `period` can be "compacted" (via `compact-period`).
+  - A compacted `period` can contain only years, months, days, seconds, and nanoseconds.
+  - Note 1: nanoseconds would be sufficient to represent all the time fields, but the number could be outrageously large, so we include seconds, too.
+  - Note 2: we do not consider `days` a time field, since it obeys the rules of date arithmetic, not time arithmetic. That is: if we add N days to a `moment`, we're doing calendar-based arithmetic; we're not adding POSIX seconds.
+- A `period` satisfies `date-period?` if *all* of its mapped fields are in `'(years months days)`.
+- A `period` satisfies `time-period?` if *all* of its mapped fields are in `'(hours minutes seconds milliseconds microseconds nanoseconds)`.
+- The LHS of date and time arithmetic functions can be a `period`.
+  - This necessitates adding `gen:date-arithmetic-provider`, `gen:time-arithmetic-provider`, and `gen:datetime-arithmetic-provider`.
+  - `gen:date-arithmetic-provider` gets an `add-date-period` method.
+  - `gen:time-arithmetic-provider` gets an `add-time-period` method.
+  - `gen:datetime-arithmetic-provider` gets an `add-period` method.
+  - `period` implements all three provider interfaces
+- `duration-between` becomes `period-between` and returns a `period`.
+  - The user can still request the fields that will appear in the resultant `period` (which can limit the precision of the result).
+  - By default, `period-between` will return a compacted period.
+
+## Old notes
+
 - ISO 8601 defines durations (and uses them to define intervals)
   - Makes the distinction between nominal durations and... non-nominal ones? ... where the former can't be given an exact value. E.g., "5 years" cannot be mapped to a determinate number of seconds unless you know *which* 5 years you're talking about.
 
