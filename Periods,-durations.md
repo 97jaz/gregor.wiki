@@ -4,6 +4,7 @@
 - A `period` can be converted to a `dict` that represents the same mapping, where the fields are symbols.
 - A `period` can be "compacted" (via `compact-period`).
   - A compacted `period` can contain only years, months, days, seconds, and nanoseconds.
+  - A compacted `period` will have no more than 11 months and no more than 999999999 nanoseconds (absolute value). It may have any number of years, days, and seconds.
   - Note 1: nanoseconds would be sufficient to represent all the time fields, but the number could be outrageously large, so we include seconds, too.
   - Note 2: we do not consider `days` a time field, since it obeys the rules of date arithmetic, not time arithmetic. That is: if we add N days to a `moment`, we're doing calendar-based arithmetic; we're not adding POSIX seconds.
 - A `period` satisfies `date-period?` if *all* of its mapped fields are in `'(years months days)`.
