@@ -1,6 +1,6 @@
 ## Design
 
-- A `period` is a struct that maps time fields (e.g., `seconds`, `years`, etc.) to exact integers.
+- A `period` is a struct that maps date and time fields (e.g., `seconds`, `years`, etc.) to exact integers.
 - A `period` can be converted to a `dict` that represents the same mapping, where the fields are symbols.
 - A `period` can be "compacted" (via `compact-period`).
   - A compacted `period` can contain only years, months, days, seconds, and nanoseconds.
