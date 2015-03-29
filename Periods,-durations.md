@@ -1,7 +1,7 @@
 ## Design
 
 - A `period` is a struct that maps date and time fields (e.g., `seconds`, `years`, etc.) to exact integers.
-- A `period` can be converted to a `dict` that represents the same mapping, where the fields are symbols.
+- A `period` implements `gen:dict`, so its field values can be extracted with `dict-ref`, set with `dict-set`, etc.
 - A `period` can be "compacted" (via `compact-period`).
   - A compacted `period` can contain only years, months, days, seconds, and nanoseconds.
   - A compacted `period` will have no more than 11 months and no more than 999999999 nanoseconds (absolute value). It may have any number of years, days, and seconds.
