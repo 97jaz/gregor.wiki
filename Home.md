@@ -1,7 +1,7 @@
 # Gregor
 
 ## Current work
-- [Periods / durations](https://github.com/97jaz/gregor/wiki/Periods,-durations)
+- adjusters, recurring events
 
 ## Suggestions
 - Schedules
